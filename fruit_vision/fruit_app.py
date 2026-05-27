@@ -51,6 +51,7 @@ CUSTOM_MANGO_MODEL    = str(_ROOT / "runs/detect/mango_orchard/weights/best.pt")
 CUSTOM_BANANA_MODEL   = str(_ROOT / "runs/detect/banana_orchard/weights/best.pt")
 CUSTOM_PEAR_MODEL        = str(_ROOT / "runs/detect/pear_orchard/weights/best.pt")
 CUSTOM_STRAWBERRY_MODEL  = str(_ROOT / "runs/detect/strawberry_orchard/weights/best.pt")
+CUSTOM_PEACH_MODEL       = str(_ROOT / "runs/detect/peach_orchard/weights/best.pt")
 
 
 # ── Depth helpers ──────────────────────────────────────────────────────────────
@@ -126,6 +127,10 @@ def get_custom_pear_model():
 def get_custom_strawberry_model():
     return YOLO(CUSTOM_STRAWBERRY_MODEL)
 
+@st.cache_resource
+def get_custom_peach_model():
+    return YOLO(CUSTOM_PEACH_MODEL)
+
 
 def _pick_model(coco_class):
     if coco_class == "apple"       and os.path.exists(CUSTOM_APPLE_MODEL):
@@ -140,6 +145,8 @@ def _pick_model(coco_class):
         return get_custom_pear_model(), True
     if coco_class == "strawberry"  and os.path.exists(CUSTOM_STRAWBERRY_MODEL):
         return get_custom_strawberry_model(), True
+    if coco_class == "peach"       and os.path.exists(CUSTOM_PEACH_MODEL):
+        return get_custom_peach_model(), True
     return get_coco_model(), False
 
 
@@ -256,6 +263,7 @@ with st.sidebar:
         "Banana":     CUSTOM_BANANA_MODEL,
         "Pear":       CUSTOM_PEAR_MODEL,
         "Strawberry": CUSTOM_STRAWBERRY_MODEL,
+        "Peach":      CUSTOM_PEACH_MODEL,
     }
     if fruit_name in _custom_paths and os.path.exists(_custom_paths[fruit_name]):
         st.success(f"Detection: Custom {fruit_name} model")
