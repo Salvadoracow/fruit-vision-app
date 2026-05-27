@@ -57,7 +57,13 @@ if __name__ == '__main__':
         
         raw_image = cv2.imread(filename)
         
-        depth = depth_anything.infer_image(raw_image, args.input_size)
+        depth = depth_anything.infer_image(raw_image, args.input_size) #c
+        print(
+            "Depth stats (meters):",
+            depth.min().item(),
+            depth.max().item(),
+            depth.mean().item()
+        )
         
         if args.save_numpy:
             output_path = os.path.join(args.outdir, os.path.splitext(os.path.basename(filename))[0] + '_raw_depth_meter.npy')
@@ -79,3 +85,4 @@ if __name__ == '__main__':
             combined_result = cv2.hconcat([raw_image, split_region, depth])
             
             cv2.imwrite(output_path, combined_result)
+            

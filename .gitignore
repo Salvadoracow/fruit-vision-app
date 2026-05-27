@@ -1,0 +1,36 @@
+.idea/
+__pycache__/
+*.pyc
+
+# Virtual environments
+depth_env/
+depth_env_win/
+
+# Model checkpoints (too large for git)
+checkpoints/
+metric_depth/checkpoints/
+*.pth
+*.pt
+
+# Training runs and model weights
+runs/
+
+# Datasets (too large for git)
+datasets/
+
+# Output folders
+outputs/
+metric_output/
+metric_depth/outputs/
+metric_depth/apple_pipeline_output/
+metric_depth/masked_examples_output*/
+metric_depth/experiment_diameter_output/
+metric_depth/outputs_robust/
+metric_depth/outputs_validation/
+
+# Data files
+*.npy
+*.xlsx
+
+# ngrok
+*.log

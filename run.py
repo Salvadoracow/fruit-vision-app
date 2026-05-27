@@ -1,4 +1,5 @@
 import argparse
+
 import cv2
 import glob
 import matplotlib
@@ -42,6 +43,8 @@ if __name__ == '__main__':
                 filenames = f.read().splitlines()
         else:
             filenames = [args.img_path]
+
+            # filenames = [args.img_path]  <--- original code
     else:
         filenames = glob.glob(os.path.join(args.img_path, '**/*'), recursive=True)
     
@@ -55,7 +58,10 @@ if __name__ == '__main__':
         raw_image = cv2.imread(filename)
         
         depth = depth_anything.infer_image(raw_image, args.input_size)
-        
+
+        print(depth)
+
+
         depth = (depth - depth.min()) / (depth.max() - depth.min()) * 255.0
         depth = depth.astype(np.uint8)
         
